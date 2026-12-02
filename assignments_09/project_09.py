@@ -1,6 +1,6 @@
 """Week 9 Extract + Load pipeline: Open-Meteo historical data to Supabase."""
 
-# Video walkthrough: add the public video URL here after recording it.
+# Video walkthrough: https://youtu.be/N-oklEPmTo0
 
 from datetime import date, timedelta
 import os
@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from supabase import Client, create_client
 
 
-LATITUDE = 33.5779  # Lubbock, Texas
+LATITUDE = 33.5779  # Lubbockw
 LONGITUDE = -101.8552
 TIMEZONE = "America/Chicago"
 START_DATE = "2023-01-01"
@@ -201,3 +201,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
