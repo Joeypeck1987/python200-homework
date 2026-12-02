@@ -52,7 +52,7 @@ def get_client() -> Client:
 # --- supabase-py CRUD ---
 # Q1
 def insert_test_record(supabase: Client) -> dict:
-    """Insert one plausible weather record dated today."""
+    """Insert today's test row, or reuse it if it already exists."""
     record = {
         "date": date.today().isoformat(),
         "temperature_2m_max": 13.0,
@@ -60,14 +60,24 @@ def insert_test_record(supabase: Client) -> dict:
         "precipitation_sum": 0.0,
         "wind_speed_10m_max": 24.5,
     }
+    existing = (
+        supabase.table("weather_raw")
+        .select("*")
+        .eq("date", record["date"])
+        .execute()
+    )
+    if existing.data:
+        print(f"Test row already exists for {record['date']}; reusing it.")
+        return existing.data[0]
+
     response = supabase.table("weather_raw").insert(record).execute()
     print(f"Inserted test record: {response.data}")
     return record
 
 
-# Running insert_test_record twice with today's date raises a duplicate-key
-# error because date is the primary key. To make the operation safe to repeat,
-# use upsert(..., on_conflict="date") instead of insert(...).
+# The date is the primary key, so the function checks for today's test row
+# before inserting. This keeps the warmup safe to rerun without overwriting an
+# existing weather record for the same date.
 
 
 # Q2
@@ -131,3 +141,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
