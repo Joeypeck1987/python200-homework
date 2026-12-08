@@ -6,12 +6,12 @@ LEFT JOIN weather_enriched AS e
 WHERE e.date IS NULL
 ORDER BY r.date;
 
--- BEFORE transform_10.py (run and paste the actual result here):
--- Rows returned: [paste result]
--- First date: [paste result]
--- Last date: [paste result]
--- If the transform ran before this query, write the expected result and say
--- that it could not be observed because the table had already been enriched.
+-- BEFORE transform_10.py (actual summary result):
+-- Rows returned: 366
+-- First date: 2023-01-01
+-- Last date: 2026-12-01
+-- The SQL Editor limited the displayed date rows to 100; a summary query
+-- using the same LEFT JOIN confirmed the full count and date range.
 
 -- AFTER transform_10.py (run and paste the actual result here):
 -- Rows returned: [paste result]
@@ -28,7 +28,7 @@ ORDER BY good_for_running;
 -- [paste one row for each boolean result]
 
 -- Reflection (complete after running both queries):
--- Query 1 changed from [before count] to [after count]. This shows that
+-- Query 1 changed from 366 to [after count]. This shows that
 -- incremental processing [explain what happened].
 -- Query 2's good-day count [does / does not] match the Python count because
 -- [explain].
