@@ -13,10 +13,10 @@ ORDER BY r.date;
 -- The SQL Editor limited the displayed date rows to 100; a summary query
 -- using the same LEFT JOIN confirmed the full count and date range.
 
--- AFTER transform_10.py (run and paste the actual result here):
--- Rows returned: [paste result]
--- First date: [paste result or none]
--- Last date: [paste result or none]
+-- AFTER transform_10.py (actual result):
+-- Rows returned: 0
+-- First date: none
+-- Last date: none
 
 -- Query 2: Number of good and not-good days.
 SELECT good_for_running, COUNT(*) AS day_count
@@ -24,11 +24,12 @@ FROM weather_enriched
 GROUP BY good_for_running
 ORDER BY good_for_running;
 
--- Paste the actual Query 2 result here:
--- [paste one row for each boolean result]
+-- Actual Query 2 result:
+-- good_for_running = false | day_count = 189
+-- good_for_running = true  | day_count = 177
 
--- Reflection (complete after running both queries):
--- Query 1 changed from 366 to [after count]. This shows that
--- incremental processing [explain what happened].
--- Query 2's good-day count [does / does not] match the Python count because
--- [explain].
+-- Reflection:
+-- Query 1 changed from 366 unmatched dates to 0. This shows that the
+-- incremental processing step classified and enriched all source dates.
+-- Query 2's good-day count matches the Python output: both report 177 good
+-- days, while the remaining 189 days were classified as not good.
