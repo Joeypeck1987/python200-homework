@@ -231,10 +231,17 @@ def double_transform_flow() -> int:
     return load_and_verify(enrichment_records)
 
 
-# LLM summary review (complete after the first run):
-# Strong example: [paste one summary that matches its weather row and explain why].
-# Weaker example: [paste one summary that seems off and explain what may have
-# caused it, such as an uncertain classifier result or an overly generic reply].
+# LLM summary review:
+# Strong example: The 2023-01-01 summary says it is a good day with mild
+# temperatures and no precipitation, then flags the 30.0 km/h maximum wind.
+# That is useful because it follows the model's positive prediction while still
+# giving the runner a practical caution about a condition that could matter.
+# Weaker example: The 2023-01-03 summary mentions "clear skies," but cloud cover
+# was not one of the features passed to the LLM (only temperatures,
+# precipitation, maximum wind, and the model prediction were supplied). That
+# detail may be an unsupported assumption, showing that generated summaries
+# should be checked against the actual input data.
+#
 # Reflection:
 # The classifier was trained on Charlotte, North Carolina data, while Week 9
 # collected weather for Lubbock, Texas. I should not assume that its predictions
