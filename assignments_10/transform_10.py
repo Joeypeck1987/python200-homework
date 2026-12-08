@@ -233,7 +233,7 @@ def double_transform_flow() -> int:
 
 # LLM summary review:
 # Strong example: The 2023-01-01 summary says it is a good day with mild
-# temperatures and no precipitation, then flags the 30.0 km/h maximum wind.
+# temperatures and no precipitation, then flags the 23.0 km/h maximum wind.
 # That is useful because it follows the model's positive prediction while still
 # giving the runner a practical caution about a condition that could matter.
 # Weaker example: The 2023-01-03 summary mentions "clear skies," but cloud cover
