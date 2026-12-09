@@ -1,6 +1,5 @@
+# Video walkthrough: https://youtu.be/m86vtIJcCDY
 """Week 10: double-transform weather pipeline, orchestrated with Prefect.
-
-Video walkthrough: [paste your 3-4 minute video link here after recording]
 
 Copy the Week 4 weather_model package and model into this folder before running.
 Set SUPABASE_URL, SUPABASE_KEY, and OPENAI_API_KEY in this folder's .env file.
