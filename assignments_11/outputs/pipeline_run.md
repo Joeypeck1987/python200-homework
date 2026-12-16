@@ -1,9 +1,9 @@
 # Lubbock weather pipeline
 
-The first live attempt timed out connecting to Prefect before extraction began.
-There was no completed flow to inspect in the dashboard, so I could not confirm task retries.
-In an offline test with the saved classifier and simulated services, the transform processed 51 new dates and skipped all 365 on a repeat pass.
-In Supabase, all 365 days of 2023 already had summaries, and both tables contained 366 rows including the test record.
-Of the first four summaries, January 1 was useful because it mentioned the 23 km/h wind even though the model recommended running.
-January 3 mentioned clear skies, which the four measurements could not establish.
-For a daily schedule, I would calculate yesterday's date in Lubbock time and fetch just that day, keeping the date check so a retry would avoid repeat charges.
+My first attempt timed out before extraction, so I started the local Prefect server and set the API address to http://127.0.0.1:4211/api.
+Prefect showed all four tasks as Completed for the ordinary-parakeet run, and each task ran once without a retry.
+The pipeline fetched and upserted 365 days of Lubbock weather, then skipped all 365 dates because they already had summaries.
+That explains why the last task had nothing new to load even though both Supabase tables contained 366 rows, including the test record.
+Of the four summaries I checked, January 1 stood out because it recommended a run while warning about the 23 km/h wind.
+The January 3 summary mentioned clear skies, but the weather data didn't include cloud cover.
+For a daily run, I would calculate yesterday's date in Lubbock time each morning and fetch just that day, keeping the date check to avoid paying twice for a recommendation.
