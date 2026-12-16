@@ -1,4 +1,4 @@
-# Video walkthrough pending recording.
+# Video walkthrough: https://youtu.be/91lk1e-7MCM
 """Run the 2023 Lubbock weather pipeline with Prefect."""
 
 import os
